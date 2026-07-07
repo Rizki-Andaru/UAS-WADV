@@ -62,6 +62,13 @@ Anda perlu menjalankan dua terminal secara bersamaan:
 
 Aplikasi akan berjalan di browser pada alamat yang tertera di terminal frontend (biasanya `http://localhost:5173`).
 
+## 🔐 Keamanan & Autentikasi API
+
+Aplikasi ini menggunakan JSON Web Token (JWT) untuk mengamankan komunikasi data antara klien dan server.
+
+- **Mengapa Token Diperlukan?** Hampir seluruh REST API (kecuali registrasi dan login) memerlukan token JWT yang valid dalam header `Authorization: Bearer <token_anda>` untuk memastikan bahwa hanya pengguna terautentikasi yang dapat mengakses, menambah, atau memodifikasi data kendaraan dan log mereka sendiri.
+- **Daftar Endpoint:** Saat backend dijalankan, daftar lengkap REST API yang tersedia akan otomatis tercetak di terminal backend sebagai referensi pengembangan.
+
 ## 🔑 Fitur Utama
 - Autentikasi Pengguna (Register & Login)
 - Dasbor Kendaraan

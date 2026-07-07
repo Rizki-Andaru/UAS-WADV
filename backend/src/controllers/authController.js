@@ -17,6 +17,14 @@ exports.register = async (req, res) => {
 };
 
 exports.login = async (req, res) => {
+  // DEBUGGING: Cek apa yang diterima server
+  console.log('Headers:', req.headers);
+  console.log('Body:', req.body);
+
+  if (!req.body || Object.keys(req.body).length === 0) {
+    return res.status(400).json({ message: 'Request body tidak ditemukan atau kosong' });
+  }
+
   const { email, password } = req.body;
   const user = await prisma.user.findUnique({ where: { email } });
   
